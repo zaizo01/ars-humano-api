@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado
 [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Agregado
+- Swagger UI en `/swagger`, sobre el mismo documento OpenAPI que Scalar.
+
 ## [1.0.3] - 2026-11-27
 
 ### Mejorado

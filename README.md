@@ -65,6 +65,7 @@ arrancar.
 |---|---|
 | API | http://localhost:8080 |
 | Documentación interactiva (Scalar) | http://localhost:8080/scalar |
+| Documentación interactiva (Swagger UI) | http://localhost:8080/swagger |
 | OpenAPI JSON | http://localhost:8080/openapi/v1.json |
 | Salud | http://localhost:8080/health/live y `/health/ready` |
 | Consola de RabbitMQ | http://localhost:15672 (guest / guest) |
@@ -88,7 +89,7 @@ RabbitMQ es opcional: sin él, los eventos se escriben en el log.
 
 ### Primer recorrido
 
-1. Abrir http://localhost:8080/scalar.
+1. Abrir http://localhost:8080/scalar (o http://localhost:8080/swagger).
 2. `POST /api/v1/auth/token` con `{"userName":"operador","password":"Operador123!"}`.
 3. Usar el `accessToken` como Bearer token en el resto de las llamadas.
 4. Consultar `GET /api/v1/catalogs/service-types` y crear una autorización (ver [ejemplos](#ejemplos)).
@@ -105,7 +106,7 @@ RabbitMQ es opcional: sin él, los eventos se escriben en el log.
 | Caché | HybridCache | Catálogos pequeños en memoria (10 min) |
 | Mensajería | RabbitMQ 4 + RabbitMQ.Client 7 | Publicación de eventos de dominio (exchange tipo *topic*) |
 | Seguridad | JWT Bearer | Autenticación y políticas por rol |
-| Documentación | OpenAPI (Microsoft.AspNetCore.OpenApi) + Scalar | Especificación y UI interactiva con soporte de Bearer |
+| Documentación | OpenAPI (Microsoft.AspNetCore.OpenApi) + Scalar + Swagger UI | Especificación y dos UIs interactivas sobre el mismo documento, con soporte de Bearer |
 | Observabilidad | Serilog (JSON compacto), health checks, correlation id | Logs estructurados y sondas para Kubernetes |
 | Pruebas | NUnit 5, NSubstitute, Testcontainers, WebApplicationFactory, coverlet | Unitarias e integración contra PostgreSQL y RabbitMQ reales |
 | Calidad | SonarCloud, analizadores .NET (`TreatWarningsAsErrors`), Trivy, Dependabot | Quality gate, análisis estático y vulnerabilidades |
@@ -233,7 +234,7 @@ dotnet run --project src/HealthAuthorizations.Api -- --migrate   # aplica y term
 ## API
 
 Todas las rutas, salvo el token, requieren `Authorization: Bearer <token>`. La referencia completa está en
-Scalar (`/scalar`).
+Scalar (`/scalar`) y Swagger UI (`/swagger`).
 
 ### Endpoints
 

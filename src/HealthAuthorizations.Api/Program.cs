@@ -33,6 +33,11 @@ try
 
     app.MapOpenApi();
     app.MapScalarApiReference(options => options.WithTitle("Health Authorizations API"));
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "Health Authorizations API v1");
+        options.DocumentTitle = "Health Authorizations API";
+    });
 
     app.MapControllers();
 
