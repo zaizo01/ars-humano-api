@@ -8,6 +8,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 ### Agregado
 - Swagger UI en `/swagger`, sobre el mismo documento OpenAPI que Scalar.
 
+### Corregido
+- Docker Compose: RabbitMQ podía no arrancar con un volumen nuevo (el healthcheck creaba la cookie de Erlang
+  como root). Ahora corre con el usuario `rabbitmq`, con nombre de host fijo y volumen propio, de modo que
+  colas y mensajes sobreviven a un reinicio; el healthcheck tolera arranques lentos.
+
 ## [1.0.3] - 2026-11-27
 
 ### Mejorado

@@ -17,14 +17,19 @@ services:
 
   rabbitmq:
     image: rabbitmq:4-management-alpine
+    hostname: rabbitmq                              # RabbitMQ guarda sus datos por nombre de nodo
+    user: rabbitmq                                  # el healthcheck corre con este usuario y no crea la cookie de Erlang como root
+    volumes:
+      - rabbitmqdata:/var/lib/rabbitmq
     ports:
       - "${RABBITMQ_PORT:-5672}:5672"             # AMQP
       - "${RABBITMQ_UI_PORT:-15672}:15672"        # Consola de administración (guest / guest)
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
-      timeout: 5s
+      timeout: 20s
       retries: 10
+      start_period: 60s
 
   api:
     build: .
@@ -45,3 +50,4 @@ services:
 
 volumes:
   pgdata:
+  rabbitmqdata:
